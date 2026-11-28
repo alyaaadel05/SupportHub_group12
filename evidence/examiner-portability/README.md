@@ -54,3 +54,18 @@ revoked or deleted (see `90-*`).
 the real handover. Neither a real macOS or Linux machine nor a second physical laptop was tested.
 Portability on those is supported by `bash -n` under bash 3.2.57, shellcheck, and a fresh clone
 with a fresh state directory on this machine.
+
+## Production gateway deploy (approved 2026-11-28; nothing else changed)
+
+`/__gateway/origin` was deployed to the production Worker `supporthub-floci-gateway` and the
+new secret `ORIGIN_PROBE_TOKEN` was set. The VPC binding, service token, `ALLOWED_ACCESS_KEY_IDS`
+and `KEY_SERVICE_RULES` are unchanged. Code version `b1b2dc64`, secret version `fd522dd8`;
+rollback target `bb4ed228` (`npx wrangler rollback bb4ed228-fd24-4e85-b9a6-7c03d65ca67a`).
+The token is stored only in `~/.supporthub-examiner/owner/probe.env` on the owner's laptop.
+
+| # | Check | Result |
+|---|---|---|
+| 69 | per-key rules before the deploy (baseline) | 11/11 |
+| 70 | origin probe: with token → `reachable` (no examiner marker yet); no token / wrong token / POST → 403; health unchanged | PASS |
+| 71 | live gateway security suite `tests/integration/floci-gateway-live-check.mjs` after the deploy | 24/24 |
+| 72 | per-key rules `tests/integration/floci-gateway-key-rules-live-check.mjs` after the deploy (Article=s3\|secretsmanager\|monitoring, Search=s3\|dynamodb\|monitoring, Identity=sns) | 11/11 |
