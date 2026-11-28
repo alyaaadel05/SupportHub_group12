@@ -1,0 +1,12 @@
+
+==> 1. Preflight (read-only)
+  [PASS] source supporthub-floci (volume floci_floci-data, network floci_default, port 4566)
+  [PASS] 5 component key files valid on the source
+  [WARN] --no-tunnel: bundle without examiner tunnel token (isolated tests only)
+  [WARN] no --probe-env: the examiner start will require a manual handover confirmation
+  ECS: article-outbox-worker:1:1 editorial-article-consumer:1:1 editorial-publication-worker:1:1 
+  queue supporthub-article-events-production: 0/0/0 ; DLQ: 0/0/0
+  cloudflared supporthub-cloudflared: running
+
+dry-run: nothing changed
+exit 0
