@@ -1,0 +1,7 @@
+### 70 production gateway origin-probe route after deploy (2026-11-28T18:14:19Z); code version b1b2dc64, secret version fd522dd8; rollback target bb4ed228
+with probe token:    {"origin":"reachable","host_id":null}
+without token:       HTTP 403
+wrong token:         HTTP 403
+POST with token:     HTTP 403
+health:              {"status":"ok","service":"supporthub-floci-gateway"}
+(host_id null = the production laptop Floci has no examiner host marker; expected)

@@ -1,6 +1,11 @@
 
 # SupportHub — Docker & Floci Infrastructure
 
+> **Examiner / portable host:** to run the AWS layer and the three ECS workers on another
+> laptop behind the production site, see [examiner/EXAMINER.md](examiner/EXAMINER.md)
+> (examiner) and [examiner/README.md](examiner/README.md) (owner runbook: export, handover,
+> rollback, post-exam rotation).
+
 ## Services
 
 - Article Service (Docker): http://127.0.0.1:3005

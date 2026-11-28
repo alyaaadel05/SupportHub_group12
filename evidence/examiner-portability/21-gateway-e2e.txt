@@ -1,0 +1,7 @@
+PASS | origin probe answers through the deployed test gateway | {"origin":"reachable","host_id":"exam-d84a512274d3","role":"examiner","bundle_id":"shb-20261128T145607Z-06d461"}
+PASS | direct unsigned read without service token -> 403 | 403
+PASS | Search key UpdateItem through gateway -> VPC -> tunnel
+PASS | the item is in the examiner Floci (local read) | 1
+PASS | Search key -> Secrets Manager refused by the gateway allow-list
+Summary: 5 passed, 0 failed
+exit 0

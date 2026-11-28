@@ -1,0 +1,14 @@
+### 69 per-key rule check BEFORE the deploy (baseline, version bb4ed228)
+Per-key rule check 2026-11-28T18:13:18.634Z - https://supporthub-floci-gateway.<subdomain>.workers.dev
+PASS | Article key, monitoring      expected passes rule -> HTTP 415 passed rule (Floci rejects fake signature)
+PASS | Article key, s3              expected passes rule -> HTTP 403 passed rule (Floci rejects fake signature)
+PASS | Article key, secretsmanager  expected passes rule -> HTTP 415 passed rule (Floci rejects fake signature)
+PASS | Article key, dynamodb        expected refused   -> HTTP 403 refused by rule
+PASS | Article key, sns             expected refused   -> HTTP 403 refused by rule
+PASS | Search key, monitoring       expected passes rule -> HTTP 415 passed rule (Floci rejects fake signature)
+PASS | Search key, dynamodb         expected passes rule -> HTTP 415 passed rule (Floci rejects fake signature)
+PASS | Search key, secretsmanager   expected refused   -> HTTP 403 refused by rule
+PASS | Identity key, sns            expected passes rule -> HTTP 415 passed rule (Floci rejects fake signature)
+PASS | Identity key, s3             expected refused   -> HTTP 403 refused by rule
+PASS | Identity key, monitoring     expected refused   -> HTTP 403 refused by rule
+Total: 11 passed, 0 failed

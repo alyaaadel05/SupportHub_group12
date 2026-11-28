@@ -1,0 +1,6 @@
+
+==> 1. Preflight (read-only)
+  [PASS] source supporthub-examsrc-floci (volume supporthub-examsrc-floci-data, network supporthub-examsrc-net, port 4569)
+  [PASS] 5 component key files valid on the source
+ERROR: refusing: /c/Users/OMEN/Desktop/cloud/project/SupportHub_group12-integration/infra/floci/.generated/production/cloudflared.env is the PRODUCTION tunnel token - create a dedicated examiner tunnel
+exit 3

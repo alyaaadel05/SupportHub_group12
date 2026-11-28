@@ -1,0 +1,5 @@
+### 24-lambda-sns-receipt: Editorial worker key publishes a publication event to SNS -> restored Lambda (container on the examiner host) -> receipt row in the stand-in DB
+published event c2beff85-84d7-46d0-b0a0-21fe89560bd4 with the Editorial worker key
+receipt rows for c2beff85-84d7-46d0-b0a0-21fe89560bd4: 1
+lambda containers seen: 1
+log streams: 1

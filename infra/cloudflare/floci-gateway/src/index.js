@@ -46,11 +46,42 @@ export function authorizeAws(request, url, env) {
   return "";
 }
 
+// Origin probe for the single-active-host handover (infra/floci/examiner).
+// GET /__gateway/origin with header x-origin-probe-token = secret ORIGIN_PROBE_TOKEN (>= 32 chars,
+// dedicated and revocable; it grants nothing else). The Worker itself fetches ONE fixed, non-secret
+// object - the host marker s3://supporthub-host-marker/host-id.json written by start-examiner.sh -
+// and returns only whether an origin answered and which host id it carries. No caller-controlled
+// path, method, header or body ever reaches Floci through this route.
+const MARKER_PATH = "/supporthub-host-marker/host-id.json";
+const SAFE_ID = /^[A-Za-z0-9._:-]{1,64}$/;
+async function originProbe(request, env) {
+  const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
+  if (!env.ORIGIN_PROBE_TOKEN || env.ORIGIN_PROBE_TOKEN.length < 32) return new Response("Not found", { status: 404 });
+  if (!(await sameSecret(request.headers.get("x-origin-probe-token"), env.ORIGIN_PROBE_TOKEN))) return new Response("Forbidden", { status: 403 });
+  let r;
+  try {
+    r = await env.FLOCI.fetch(new Request(`http://${env.FLOCI_HOST || "floci"}:${env.FLOCI_PORT || "4566"}${MARKER_PATH}`, { method: "GET", redirect: "manual" }));
+  } catch {
+    return json({ origin: "unreachable" });
+  }
+  // Workers VPC answers 5xx itself when no tunnel connector is online.
+  if (r.status >= 500) return json({ origin: "unreachable", status: r.status });
+  const out = { origin: "reachable", host_id: null };
+  if (r.status === 200) {
+    try {
+      const m = JSON.parse((await r.text()).slice(0, 2048));
+      for (const k of ["host_id", "role", "bundle_id"]) if (typeof m[k] === "string" && SAFE_ID.test(m[k])) out[k] = m[k];
+    } catch { /* marker unreadable: still reachable, unidentified */ }
+  }
+  return json(out);
+}
+
 export async function handle(request, env) {
   const url = new URL(request.url);
   if (url.pathname === "/__gateway/health" && request.method === "GET") {
     return new Response(JSON.stringify({ status: "ok", service: "supporthub-floci-gateway" }), { headers: { "content-type": "application/json" } });
   }
+  if (url.pathname === "/__gateway/origin" && request.method === "GET") return originProbe(request, env);
   if (!env.GATEWAY_CLIENT_ID || !env.GATEWAY_CLIENT_SECRET || env.GATEWAY_CLIENT_SECRET.length < 32) {
     return new Response("Gateway not configured", { status: 503 });
   }

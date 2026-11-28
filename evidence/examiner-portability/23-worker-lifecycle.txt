@@ -1,0 +1,13 @@
+### 23-worker-lifecycle: pending outbox row in the stand-in DB -> Article outbox worker (ECS) -> SQS -> Editorial consumer (ECS)
+inserted outbox event f62321df-1805-4a7a-a6b9-75a8f7b9e0d9 (status pending)
+outbox status after worker: published
+--- worker editorial-publication-worker
+Publication event worker error: getaddrinfo ENOTFOUND postgres
+Publication event worker error: getaddrinfo ENOTFOUND postgres
+Publication event worker error: getaddrinfo ENOTFOUND postgres
+Publication event worker error: getaddrinfo ENOTFOUND postgres
+--- consumer editorial-article-consumer
+Article event processing failed: Invalid event ID
+--- worker article-outbox-worker
+Event published: f62321df-1805-4a7a-a6b9-75a8f7b9e0d9
+queue: 0/1/0 DLQ: 0/0/0

@@ -1,0 +1,19 @@
+PASS | route disabled (404) while ORIGIN_PROBE_TOKEN is unset
+PASS | route disabled (404) for a token shorter than 32 characters
+PASS | no probe token -> 403
+PASS | wrong probe token -> 403
+PASS | gateway client secret is NOT accepted as probe token
+PASS | reachable origin -> 200 with host id/role/bundle id | {"origin":"reachable","host_id":"exam-1234abcd","role":"examiner","bundle_id":"b-20261128"}
+PASS | only whitelisted marker fields are returned
+PASS | response is no-store
+PASS | probe fetches only the fixed marker path with GET | "http://floci:4566/supporthub-host-marker/host-id.json"
+PASS | caller headers (Authorization, token, extras) are not forwarded
+PASS | binding throws -> unreachable
+PASS | VPC 5xx -> unreachable
+PASS | origin without marker -> reachable, host_id null | {"origin":"reachable","host_id":null}
+PASS | unsafe marker value is dropped
+PASS | POST /__gateway/origin is not the probe (falls through to auth -> 403)
+PASS | health route unchanged
+PASS | direct unsigned marker read through the gateway still refused
+Summary: 17 passed, 0 failed
+exit 0

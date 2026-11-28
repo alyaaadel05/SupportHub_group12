@@ -1,0 +1,9 @@
+### 10-refuse-owner-floci-running
+
+==> 1. Prerequisites
+  [PASS] bash 5.2.37(1)-release, Docker version 29.9.3, compose 5.7.0, aws-cli/2.41.0, node v26.13.1
+  [PASS] lock C:/Users/OMEN/.supporthub-examiner/supporthub-examtest/lock held (one start/stop at a time)
+
+==> 2. Single active host on this machine
+ERROR: the owner's production Floci (supporthub-floci) is running on this machine - only one host may serve production
+exit 3

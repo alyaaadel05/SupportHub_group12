@@ -1,0 +1,15 @@
+
+==> Examiner host supporthub-examtest
+  last start: 2026-11-28T15:20:53Z host exam-d84a512274d3 bundle shb-20261128T145607Z-06d461
+  [PASS] volume supporthub-examtest-floci-data (bundle shb-20261128T145607Z-06d461)
+  [PASS] Floci supporthub-examtest-floci healthy on 127.0.0.1:4568 
+  ecs: article-outbox-worker	1	1
+  ecs: editorial-article-consumer	1	1
+  ecs: editorial-publication-worker	1	1
+  queue supporthub-article-events-production visible/in-flight/delayed: 0/0/0 ; DLQ: 0/0/0
+  [PASS] worker article-outbox-worker: 1 container
+  [PASS] worker editorial-article-consumer: 1 container
+  [PASS] worker editorial-publication-worker: 1 container
+  [PASS] tunnel supporthub-examtest-cloudflared running (4 connection registrations logged)
+status: 6 ok, 0 problems
+exit 0

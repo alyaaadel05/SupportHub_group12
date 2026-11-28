@@ -1,0 +1,8 @@
+### test resource cleanup (only resources created for this test)
+test containers running: 1
+Successfully deleted supporthub-floci-gateway-examtest
+✅ Deleted VPC service: 01a22291-4528-7541-84b6-a4da94bfbc34
+Tunnel deleted.
+--- remaining (production must be unchanged):
+│ 695b37ba-6ed6-439c-bd6d-2ec9e1b8db12 │ supporthub-floci │ healthy │ 11/26/2026, 6:29:22 PM │ cfd_tunnel │
+│ 01a218b2-3ec4-73c2-81e8-f04e33ad2538 │ supporthub-floci │ http │ HTTP:4566 │ floci │ 695b37ba...

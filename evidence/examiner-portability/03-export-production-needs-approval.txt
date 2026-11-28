@@ -1,0 +1,2 @@
+ERROR: exporting production stops the production workers: set SUPPORTHUB_EXPORT_APPROVED=true after approval (or --dry-run)
+exit 3

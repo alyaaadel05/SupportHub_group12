@@ -1,0 +1,41 @@
+
+==> 1. Preflight (read-only)
+  [PASS] source supporthub-examsrc-floci (volume supporthub-examsrc-floci-data, network supporthub-examsrc-net, port 4569)
+  [PASS] 5 component key files valid on the source
+  [PASS] examiner tunnel token is a dedicated tunnel (52a6dc3f-61b7-4290-ac79-34f7e7d2a768), not a forbidden one
+  [PASS] probe env present (gateway URL + dedicated probe token)
+  ECS: article-outbox-worker:1:1 editorial-article-consumer:1:1 editorial-publication-worker:1:1 
+  queue supporthub-article-events-production: 0/0/0 ; DLQ: 0/0/0
+  cloudflared supporthub-examsrc-cloudflared: running
+
+==> 2. Quiesce workers (outbox first, then drain, then consumers)
+  [PASS] article-outbox-worker desiredCount=0
+  [PASS] queue supporthub-article-events-production drained (0/0/0); DLQ 0/0/0 travels in the bundle for review
+  [PASS] editorial-article-consumer desiredCount=0
+  [PASS] editorial-publication-worker desiredCount=0
+  [PASS] Floci reports 0 desired / 0 running / no RUNNING task
+  [PASS] no ECS worker container left on supporthub-examsrc-net
+  [PASS] no Lambda invocation container running
+
+==> 3. Stop the tunnel, pin restart=no, record the handover
+  [PASS] supporthub-examsrc-cloudflared stopped (restart policy was unless-stopped, now no)
+  [PASS] handover marker C:/Users/OMEN/.supporthub-examiner/owner/handed-over-supporthub-examsrc-floci.env (start-supporthub.sh refuses production while it exists)
+  [PASS] supporthub-examsrc-floci stopped (restart policy was no, now no)
+
+==> 4. Snapshot (read-only) + sanitize a temporary copy
+  [PASS] snapshot of supporthub-examsrc-floci-data (272 KB compressed; source volume mounted read-only)
+  [PASS] excluded secret supporthub/shared/session removed from the copy
+  [PASS] excluded secret supporthub/identity/runtime removed from the copy
+  [PASS] old host marker removed from the copy
+  [PASS] excluded secrets absent from every data file
+  [PASS] sanitized data archive (272 KB); temporary copy deleted
+
+==> 5. Encrypted bundle
+  [PASS] bundle C:/Users/OMEN/.supporthub-examiner/bundles/shb-20261128T173437Z-436140.shxb (292 KB)
+  [PASS] checksum C:/Users/OMEN/.supporthub-examiner/bundles/shb-20261128T173437Z-436140.shxb.sha256
+  [PASS] passphrase C:/Users/OMEN/.supporthub-examiner/bundles/shb-20261128T173437Z-436140.passphrase (owner-only; deliver through a DIFFERENT channel than the bundle)
+
+Bundle id: shb-20261128T173437Z-436140   Source supporthub-examsrc-floci is STOPPED and will not auto-start.
+Next: deliver bundle + .sha256, then the passphrase separately; run handover.sh when the examiner is ready.
+Rollback before the handover: bash infra/floci/examiner/handover.sh --reclaim-source supporthub-examsrc-floci
+exit 0

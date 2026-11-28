@@ -1,0 +1,6 @@
+### 11-refuse-port-in-use
+
+==> 1. Prerequisites
+  [PASS] bash 5.2.37(1)-release, Docker version 29.9.3, compose 5.7.0, aws-cli/2.41.0, node v26.13.1
+ERROR: port 127.0.0.1:4566 is in use by another program - free it or pass --port <free port>
+exit 2

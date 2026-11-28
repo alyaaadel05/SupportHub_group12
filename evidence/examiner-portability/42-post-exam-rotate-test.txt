@@ -1,0 +1,45 @@
+### 42-post-exam-rotate-test (examtest Floci only)
+
+==> Floci IAM keys on supporthub-examtest-floci (ids masked)
+  supporthub-prod-article-publisher: 1 key(s): AKIA…PYQ8
+  supporthub-prod-editorial-consumer: 1 key(s): AKIA…8VNS
+  supporthub-article-service: 1 key(s): AKIA…CSGT
+  search-analytics-service: 1 key(s): AKIA…ULOO
+  supporthub-identity-service: 1 key(s): AKIA…IFMS
+
+exit 0
+
+$ --create-new-keys without approval
+ERROR: set SUPPORTHUB_ROTATE_APPROVED=true after approval
+
+$ --create-new-keys
+  [PASS] supporthub-prod-article-publisher: new key AKIA…NFW9 (old AKIA…PYQ8 still active)
+  [PASS] supporthub-prod-editorial-consumer: new key AKIA…BFJV (old AKIA…8VNS still active)
+  [PASS] supporthub-article-service: new key AKIA…XY2W (old AKIA…CSGT still active)
+  [PASS] search-analytics-service: new key AKIA…7ZYC (old AKIA…ULOO still active)
+  [PASS] supporthub-identity-service: new key AKIA…SF3S (old AKIA…IFMS still active)
+  [PASS] new key files and gateway allow-list in C:/Users/OMEN/.supporthub-examiner-rotatetest/owner/rotated (never commit; values not printed)
+exit 0
+==> Floci IAM keys on supporthub-examtest-floci (ids masked)
+  supporthub-prod-article-publisher: 2 key(s): AKIA…NFW9 AKIA…PYQ8  <- at the 2-key limit: delete its UNUSED key before --create-new-keys
+  supporthub-prod-editorial-consumer: 2 key(s): AKIA…BFJV AKIA…8VNS  <- at the 2-key limit: delete its UNUSED key before --create-new-keys
+  supporthub-article-service: 2 key(s): AKIA…XY2W AKIA…CSGT  <- at the 2-key limit: delete its UNUSED key before --create-new-keys
+  search-analytics-service: 2 key(s): AKIA…ULOO AKIA…7ZYC  <- at the 2-key limit: delete its UNUSED key before --create-new-keys
+  supporthub-identity-service: 2 key(s): AKIA…IFMS AKIA…SF3S  <- at the 2-key limit: delete its UNUSED key before --create-new-keys
+
+$ --retire-old-keys
+  [PASS] supporthub-prod-article-publisher: old key AKIA…PYQ8 deleted
+  [PASS] supporthub-prod-editorial-consumer: old key AKIA…8VNS deleted
+  [PASS] supporthub-article-service: old key AKIA…CSGT deleted
+  [PASS] search-analytics-service: old key AKIA…ULOO deleted
+  [PASS] supporthub-identity-service: old key AKIA…IFMS deleted
+exit 0
+==> Floci IAM keys on supporthub-examtest-floci (ids masked)
+  supporthub-prod-article-publisher: 1 key(s): AKIA…NFW9
+  supporthub-prod-editorial-consumer: 1 key(s): AKIA…BFJV
+  supporthub-article-service: 1 key(s): AKIA…XY2W
+  search-analytics-service: 1 key(s): AKIA…7ZYC
+  supporthub-identity-service: 1 key(s): AKIA…SF3S
+
+old Search key after retirement: InvalidClientTokenId
+new Search key: arn:aws:iam::000000000000:user/search-analytics-service

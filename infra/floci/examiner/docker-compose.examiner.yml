@@ -1,0 +1,46 @@
+# SupportHub Group 12 - examiner AWS layer (Floci only). Started by start-examiner.sh;
+# do not run by hand. Values come from the script:
+#   EXAM_PROJECT (compose project + name prefix), EXAM_PORT (loopback port), EXAM_FLOCI_IMAGE (pinned digest)
+#
+# SECURITY
+#  - Floci is published on 127.0.0.1 only. It accepts the emulator's default admin
+#    credentials and serves unsigned S3 reads, so it must never be reachable from the LAN.
+#  - The production path reaches it only through the dedicated examiner Cloudflare Tunnel
+#    (cloudflared started separately on the same private network, no published port) and
+#    the gateway Worker, which requires the service token and allow-listed component keys.
+#  - The Docker socket is required because Floci runs the ECS tasks and the Lambda as
+#    sibling containers.
+#  - restart "no": after a reboot nothing starts on its own; start-examiner.sh is the only
+#    entry point, so the lock, the orphan sweep and the single-host checks always run.
+
+name: ${EXAM_PROJECT:?EXAM_PROJECT required}
+
+services:
+  floci:
+    image: ${EXAM_FLOCI_IMAGE:?EXAM_FLOCI_IMAGE required}
+    container_name: ${EXAM_PROJECT}-floci
+    ports:
+      - "127.0.0.1:${EXAM_PORT:?EXAM_PORT required}:4566"
+    environment:
+      FLOCI_STORAGE_MODE: persistent
+      FLOCI_STORAGE_PERSISTENT_PATH: /app/data
+      FLOCI_SERVICES_IAM_ENFORCEMENT_ENABLED: "true"
+    volumes:
+      - floci-data:/app/data
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks:
+      net:
+        aliases: [floci]
+    labels:
+      supporthub.role: examiner-floci
+      supporthub.project: ${EXAM_PROJECT}
+    restart: "no"
+
+networks:
+  net:
+    name: ${EXAM_PROJECT}-net
+
+volumes:
+  floci-data:
+    name: ${EXAM_PROJECT}-floci-data
+    external: true

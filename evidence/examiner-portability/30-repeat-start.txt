@@ -1,0 +1,51 @@
+### 30-repeat-start
+second start with everything already running (idempotency)
+before: article-outbox-worker=1 editorial-article-consumer=1 editorial-publication-worker=1 
+
+==> 1. Prerequisites
+  [PASS] bash 5.2.37(1)-release, Docker version 29.9.3, compose 5.7.0, aws-cli/2.41.0, node v26.13.1
+  [PASS] port 4568 already served by supporthub-examtest-floci
+  [PASS] lock C:/Users/OMEN/.supporthub-examiner/supporthub-examtest/lock held (one start/stop at a time)
+
+==> 2. Single active host on this machine
+  [WARN] test mode: the owner's production supporthub-floci is running on this machine (left untouched)
+  [PASS] no other active host on this machine
+
+==> 3. Bundle and data volume
+  [PASS] existing volume supporthub-examtest-floci-data (bundle shb-20261128T145607Z-06d461) reused - data since the first start is kept
+  host id exam-d84a512274d3
+
+==> 4. Floci (127.0.0.1:4568 only)
+  [PASS] supporthub-examtest-floci already running
+  [PASS] supporthub-examtest-floci healthy on 127.0.0.1:4568 with Docker socket and volume supporthub-examtest-floci-data
+  [PASS] host marker written (non-secret; read by the gateway origin probe)
+
+==> 5. Real AWS checks with each component's own key
+  verify-aws: 28 passed, 0 failed, 0 warnings
+  [PASS] AWS layer verified (S3, DynamoDB, SQS, SNS, Lambda, IAM, Secrets Manager, CloudWatch)
+
+==> 6. Gateway origin probe (no other Floci may serve production)
+  [PASS] gateway already routes to THIS host (exam-d84a512274d3) - restart
+
+==> 7. ECS workers (exactly one task per service)
+  [PASS] image supporthub-examiner-article:9794a01 present
+  [PASS] image supporthub-examiner-editorial:9794a01 present
+  Summary: 14 passed, 0 failed
+  [PASS] 3 ECS services deployed with images supporthub-examiner-article:9794a01 / supporthub-examiner-editorial:9794a01
+  no orphan worker containers
+  [PASS] exactly 1 running container per worker service (orphans swept)
+  [PASS] all 3 workers logged their start-up line
+
+==> 8. Dedicated examiner tunnel
+  [PASS] supporthub-examtest-cloudflared already running
+  [PASS] tunnel connected to Cloudflare (4 connection(s) registered)
+
+==> 9. Production routing
+  [PASS] gateway -> Workers VPC -> examiner tunnel -> THIS Floci (exam-d84a512274d3)
+
+==> Summary (210 s)
+  Floci supporthub-examtest-floci (127.0.0.1:4568) | workers 3/3 | tunnel on | routed: true
+  status: bash infra/floci/examiner/status-examiner.sh --project supporthub-examtest --port 4568
+  stop:   bash infra/floci/examiner/stop-examiner.sh --project supporthub-examtest --port 4568
+after:  article-outbox-worker=1 editorial-article-consumer=1 editorial-publication-worker=1 
+exit 0
