@@ -1,0 +1,15 @@
+
+==> Read-only plan
+  VPC service supporthub-floci (01a218b2-3ec4-73c2-81e8-f04e33ad2538) -> tunnel 695b37ba-6ed6-439c-bd6d-2ec9e1b8db12
+  │ 695b37ba-6ed6-439c-bd6d-2ec9e1b8db12 │ supporthub-floci          │ healthy │ 11/26/2026, 6:29:22 PM │ cfd_tunnel │
+  │ 52a6dc3f-61b7-4290-ac79-34f7e7d2a768 │ supporthub-floci-examtest │ healthy │ 11/28/2026, 4:28:56 PM │ cfd_tunnel │
+  handover markers: handed-over-supporthub-examsrc-floci.env 
+
+  Sequence (each production step needs your explicit approval):
+   1. owner:    SUPPORTHUB_EXPORT_APPROVED=true bash infra/floci/examiner/export-bundle.sh --source production ...
+   2. examiner: bash infra/floci/examiner/start-examiner.sh --bundle <file>  (local checks; exits 5 = handover pending)
+   3. owner:    SUPPORTHUB_HANDOVER_APPROVED=true bash infra/floci/examiner/handover.sh --to-examiner <examiner-tunnel-id>
+   4. examiner: re-run start-examiner.sh -> probe shows the examiner host, end-to-end search passes
+   rollback: examiner stop-examiner.sh -> owner --rollback -> owner --reclaim-source supporthub-floci
+   after the exam: owner --delete-tunnel <examiner-tunnel-id>, then post-exam-rotate.sh
+exit 0

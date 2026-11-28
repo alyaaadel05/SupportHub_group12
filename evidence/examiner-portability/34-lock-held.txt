@@ -1,0 +1,9 @@
+### 34-lock-held
+another start holds the lock (live PID)
+before: article-outbox-worker=1 editorial-article-consumer=1 editorial-publication-worker=1 
+
+==> 1. Prerequisites
+  [PASS] bash 5.2.37(1)-release, Docker version 29.9.3, compose 5.7.0, aws-cli/2.41.0, node v26.13.1
+  [PASS] port 4568 already served by supporthub-examtest-floci
+ERROR: another SupportHub examiner operation (PID 3403) is running for project supporthub-examtest - wait for it to finish
+exit 3

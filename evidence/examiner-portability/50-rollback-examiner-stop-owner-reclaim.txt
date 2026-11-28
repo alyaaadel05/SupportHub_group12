@@ -1,0 +1,29 @@
+### 50-rollback-examiner-stop-owner-reclaim
+$ stop-examiner.sh (examiner)
+
+==> Stop examiner host supporthub-examtest
+  [PASS] article-outbox-worker desiredCount=0
+  [PASS] editorial-article-consumer desiredCount=0
+  [PASS] editorial-publication-worker desiredCount=0
+  [PASS] Floci reports no running task
+  no orphan worker containers
+  [PASS] supporthub-examtest-cloudflared stopped
+  [PASS] supporthub-examtest-floci stopped (volume supporthub-examtest-floci-data kept)
+  [PASS] no worker container running on supporthub-examtest-net
+Resume with: bash infra/floci/examiner/start-examiner.sh --project supporthub-examtest --port 4568
+exit 0
+probe: {"origin":"unreachable"}
+
+$ handover.sh --reclaim-source supporthub-examsrc-floci (owner; test VPC service)
+  no orphan worker containers
+  [PASS] supporthub-examsrc-floci running (restart policy restored)
+  [PASS] article-outbox-worker desiredCount=1
+  [PASS] editorial-article-consumer desiredCount=1
+  [PASS] editorial-publication-worker desiredCount=1
+  no orphan worker containers
+  [PASS] supporthub-examsrc-cloudflared running
+  [PASS] handover marker archived - production start-up allowed again
+exit 0
+probe: {"origin":"reachable","host_id":"owner-test-source","role":"owner"}
+source workers: article-outbox-worker=1 editorial-article-consumer=1 editorial-publication-worker=1 
+restart policies: /supporthub-examsrc-floci=no /supporthub-examsrc-cloudflared=unless-stopped 

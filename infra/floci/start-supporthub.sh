@@ -70,6 +70,10 @@ production)
     exit 0
   fi
   [ "${SUPPORTHUB_PRODUCTION_APPROVED:-false}" = true ] || die "production changes need approval: set SUPPORTHUB_PRODUCTION_APPROVED=true" 3
+  # Single active host: after infra/floci/examiner/export-bundle.sh the examiner's host serves
+  # production; restarting this one would run a second set of workers against Neon.
+  HANDED="${SUPPORTHUB_EXAMINER_HOME:-$HOME/.supporthub-examiner}/owner/handed-over-$FLOCI.env"
+  [ -f "$HANDED" ] && die "production was handed over to the examiner host ($HANDED). Use infra/floci/examiner/handover.sh --rollback / --reclaim-source $FLOCI" 3
 
   step "Private inputs -> $GEN (git-ignored, owner-only)"
   case "$GEN" in infra/floci/.generated/*) ;; *) die "SUPPORTHUB_GEN must be under infra/floci/.generated" 2 ;; esac

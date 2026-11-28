@@ -1,0 +1,12 @@
+
+==> 1. Preflight (read-only)
+  [PASS] source supporthub-examsrc-floci (volume supporthub-examsrc-floci-data, network supporthub-examsrc-net, port 4569)
+  [PASS] 5 component key files valid on the source
+  [PASS] examiner tunnel token is a dedicated tunnel (52a6dc3f-61b7-4290-ac79-34f7e7d2a768), not a forbidden one
+  [PASS] probe env present (gateway URL + dedicated probe token)
+  ECS: article-outbox-worker:1:1 editorial-article-consumer:1:1 editorial-publication-worker:1:1 
+  queue supporthub-article-events-production: 0/0/0 ; DLQ: 0/0/0
+  cloudflared supporthub-examsrc-cloudflared: running
+
+dry-run: nothing changed
+exit 0

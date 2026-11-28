@@ -1,0 +1,14 @@
+### 12-refuse-tampered-bundle
+
+==> 1. Prerequisites
+  [PASS] bash 5.2.37(1)-release, Docker version 29.9.3, compose 5.7.0, aws-cli/2.41.0, node v26.13.1
+  [PASS] lock C:/Users/OMEN/.supporthub-examiner/supporthub-examtest/lock held (one start/stop at a time)
+
+==> 2. Single active host on this machine
+  [WARN] test mode: the owner's production supporthub-floci is running on this machine (left untouched)
+  [PASS] no other active host on this machine
+
+==> 3. Bundle and data volume
+bundle-crypt: SHA-256 mismatch: the bundle is incomplete or was modified
+ERROR: bundle checksum mismatch - ask for a fresh copy
+exit 3

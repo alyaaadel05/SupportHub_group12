@@ -1,0 +1,37 @@
+### handover rehearsal: TEST VPC service supporthub-floci-examtest; 'protected' tunnel = 52a6 (test), examiner tunnel = c84f (test, no connector)
+probe at start: {"origin":"reachable","host_id":"exam-d84a512274d3","role":"examiner","bundle_id":"shb-20261128T145607Z-06d461"}
+
+$ bash infra/floci/examiner/handover.sh --to-examiner c84f8702-9312-40f2-b325-84740ada989c
+ERROR: this changes production routing: set SUPPORTHUB_HANDOVER_APPROVED=true after explicit approval
+exit 3
+
+$ bash infra/floci/examiner/handover.sh --to-examiner c84f8702-9312-40f2-b325-84740ada989c
+ERROR: no export marker: run export-bundle.sh first so the source host is stopped
+exit 3
+
+$ bash infra/floci/examiner/handover.sh --to-examiner 52a6dc3f-61b7-4290-ac79-34f7e7d2a768
+ERROR: that is the production tunnel
+exit 3
+
+$ bash infra/floci/examiner/handover.sh --to-examiner c84f8702-9312-40f2-b325-84740ada989c
+  [PASS] VPC service supporthub-floci-examtest now -> examiner tunnel c84f8702-9312-40f2-b325-84740ada989c (previous 52a6dc3f-61b7-4290-ac79-34f7e7d2a768 recorded)
+exit 0
+probe after handover to the connector-less tunnel: {"origin":"unreachable"}
+
+$ bash infra/floci/examiner/handover.sh --delete-tunnel c84f8702-9312-40f2-b325-84740ada989c
+ERROR: the VPC service still uses c84f8702-9312-40f2-b325-84740ada989c - run --rollback first
+exit 3
+
+$ bash infra/floci/examiner/handover.sh --delete-tunnel 52a6dc3f-61b7-4290-ac79-34f7e7d2a768
+ERROR: refusing to delete the production tunnel
+exit 3
+
+$ bash infra/floci/examiner/handover.sh --rollback
+  [PASS] VPC service supporthub-floci-examtest back -> 52a6dc3f-61b7-4290-ac79-34f7e7d2a768
+  next: SUPPORTHUB_HANDOVER_APPROVED=true bash infra/floci/examiner/handover.sh --reclaim-source supporthub-floci
+exit 0
+probe after rollback: {"origin":"reachable","host_id":"exam-d84a512274d3","role":"examiner","bundle_id":"shb-20261128T145607Z-06d461"}
+
+$ bash infra/floci/examiner/handover.sh --delete-tunnel c84f8702-9312-40f2-b325-84740ada989c
+  [PASS] examiner tunnel c84f8702-9312-40f2-b325-84740ada989c deleted (its token is revoked)
+exit 0

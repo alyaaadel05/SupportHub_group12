@@ -1,0 +1,16 @@
+Worker code under test: infra/cloudflare/floci-gateway/src/index.js ; local gateway http://127.0.0.1:51160 -> isolated Floci http://127.0.0.1:4567
+PASS | Search -> DynamoDB Scan through the Worker | items=2
+PASS | Search -> S3 PutObject 70 KB binary body through the Worker
+PASS | binary body byte-identical after round-trip (sha256) | 70000 bytes
+PASS | Search -> CloudWatch PutMetricData through the Worker
+PASS | IAM still enforced behind the Worker (Search key -> Article bucket denied) | AccessDenied
+PASS | Article -> S3 backup Put/Get through the Worker
+PASS | request WITHOUT gateway token rejected (403 at the Worker)
+PASS | wrong gateway secret rejected (403 at the Worker)
+PASS | unauthenticated health endpoint reveals nothing about Floci
+PASS | Floci default ADMIN key refused at the gateway (403)
+PASS | UNSIGNED S3 read refused at the gateway even with the token (403) | HTTP 403 Signed AWS request required
+PASS | IAM service refused at the gateway for an allowed key (403) | HTTP 403 Service not allowed
+gateway decisions: forwarded=7 denied=6
+Total: 12 passed, 0 failed
+exit 0
